@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Agency | Sistema de Gestão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modules/sidebar.css">
+    <link rel="stylesheet" href="css/modules/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <div class="mobile-overlay" id="mobile-overlay"></div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="layers" class="logo-icon"></i>
+                    <span class="logo-text">NEXUS</span>
+                </div>
+                <button id="toggle-sidebar" class="btn-icon" aria-label="Recolher sidebar">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-page="dashboard">
+                        <a href="#"><i data-lucide="layout-dashboard"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-page="clients">
+                        <a href="#"><i data-lucide="users"></i> <span>Clientes</span></a>
+                    </li>
+                    <li data-page="projects">
+                        <a href="#"><i data-lucide="briefcase"></i> <span>Projetos</span></a>
+                    </li>
+                    <li data-page="domains">
+                        <a href="#"><i data-lucide="globe"></i> <span>Domínios</span></a>
+                    </li>
+                    <li data-page="finance">
+                        <a href="#"><i data-lucide="dollar-sign"></i> <span>Financeiro</span></a>
+                    </li>
+                    <li data-page="tasks">
+                        <a href="#"><i data-lucide="check-square"></i> <span>Tarefas</span></a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0066FF&color=fff" alt="User" class="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Admin Nexus</span>
+                        <span class="user-role" id="user-role">Agência / Freelancer</span>
+                    </div>
+                </div>
+                <button id="export-btn" class="btn-icon" onclick="window.exportData()" title="Exportar Backup">
+                    <i data-lucide="download"></i>
+                </button>
+                <button id="logout-btn" class="btn-icon" title="Sair do sistema">
+                    <i data-lucide="log-out"></i>
+                </button>
+                <button id="theme-toggle" class="btn-icon" aria-label="Alternar tema">
+                    <i data-lucide="sun"></i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-label="Abrir menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Pesquisa global...">
+                    </div>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="btn-icon notification-btn" aria-label="Notificações">
+                        <i data-lucide="bell"></i>
+                        <span class="badge"></span>
+                    </button>
+                    <button class="btn btn-primary">
+                        <i data-lucide="plus"></i> Novo Projeto
+                    </button>
+                </div>
+            </header>
+
+            <div id="page-content" class="content-wrapper">
+                <!-- O conteúdo será carregado dinamicamente via JS -->
+            </div>
+        </main>
+    </div>
+
+    <script src="js/utils/supabase.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/notifications.js"></script>
+    <script src="js/modules/dashboard.js"></script>
+    <script src="js/modules/clients.js"></script>
+    <script src="js/modules/projects.js"></script>
+    <script src="js/modules/domains.js"></script>
+    <script src="js/modules/finance.js"></script>
+    <script src="js/modules/tasks.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

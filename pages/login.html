@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Nexus Agency</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top right, #001f4d, #0a0c10);
+            padding: 1.5rem;
+        }
+        .login-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+        .login-card h1 { margin-bottom: 0.5rem; }
+        .login-card p { margin-bottom: 1.5rem; color: var(--text-secondary); }
+        .login-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .helper-text {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <span class="logo-text">NEXUS</span>
+            </div>
+            <h1>Bem-vindo</h1>
+            <p>Faça login para acessar o painel e sincronizar seus dados em nuvem.</p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="E-mail" required value="mateusvictorsantos02@gmail.com">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Senha" required>
+                </div>
+                <div class="login-actions">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Entrar no Sistema
+                    </button>
+                    <button type="button" id="signup-btn" class="btn btn-outline" style="width: 100%; justify-content: center;">
+                        Cadastrar com este e-mail
+                    </button>
+                </div>
+            </form>
+
+            <p class="helper-text" id="login-status">Use a senha que você definiu no Supabase. Se ainda não tiver conta, cadastre-se abaixo.</p>
+        </div>
+    </div>
+
+    <script src="../js/utils/supabase.js"></script>
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const loginStatus = document.getElementById('login-status');
+        const signUpBtn = document.getElementById('signup-btn');
+
+        async function redirectIfAuthenticated() {
+            const { data } = await window.NexusSupabase.getSession();
+            if (data.session) {
+                window.location.href = '../index.html';
+            }
+        }
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                loginStatus.textContent = 'Preencha o e-mail e a senha para continuar.';
+                return;
+            }
+
+            loginStatus.textContent = 'Entrando...';
+            const { error } = await window.NexusSupabase.signIn(email, password);
+
+            if (error) {
+                loginStatus.textContent = error.message;
+                return;
+            }
+
+            window.location.href = '../index.html';
+        });
+
+        signUpBtn.addEventListener('click', async () => {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                loginStatus.textContent = 'Preencha o e-mail e a senha para cadastrar.';
+                return;
+            }
+
+            loginStatus.textContent = 'Criando conta...';
+            const { error } = await window.NexusSupabase.signUp(email, password);
+
+            if (error) {
+                loginStatus.textContent = error.message;
+                return;
+            }
+
+            loginStatus.textContent = 'Conta criada. Verifique seu e-mail e volte para fazer login.';
+        });
+
+        redirectIfAuthenticated();
+    </script>
+</body>
+</html>
